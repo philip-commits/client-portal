@@ -25,7 +25,7 @@ export default function PortalNav({ companyName, current }: PortalNavProps) {
               {companyName || 'Client Portal'}
             </span>
           </a>
-          <div className="hidden md:flex items-center gap-1">
+          <div className="flex items-center gap-1 overflow-x-auto max-w-[min(100vw-12rem,42rem)] md:max-w-none">
             {links.map(link => (
               <a
                 key={link.key}

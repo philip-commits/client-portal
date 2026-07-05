@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import PortalNav from '../components/PortalNav'
+import { getJoinedCompanyName } from '../lib/types'
 
 export default function Dashboard() {
   const [companyName, setCompanyName] = useState('')
@@ -30,7 +31,7 @@ export default function Dashboard() {
 
       if (!userData) { setLoading(false); return }
 
-      setCompanyName((userData.clients as { company_name: string })?.company_name || '')
+      setCompanyName(getJoinedCompanyName(userData.clients))
       const cid = userData.client_id
 
       const [artworkRes, ordersRes, locationsRes, productsRes, shipmentsRes] = await Promise.all([

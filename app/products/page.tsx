@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import PortalNav from '../components/PortalNav'
-import { CATEGORY_LABELS, type PriceBreak, type Product } from '../lib/types'
+import { CATEGORY_LABELS, getJoinedCompanyName, type PriceBreak, type Product } from '../lib/types'
 
 export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([])
@@ -25,7 +25,7 @@ export default function ProductsPage() {
 
       if (!userData) { setLoading(false); return }
 
-      setCompanyName((userData.clients as { company_name: string })?.company_name || '')
+      setCompanyName(getJoinedCompanyName(userData.clients))
 
       const [productsRes, pricesRes] = await Promise.all([
         supabase

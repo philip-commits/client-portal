@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import PortalNav from '../components/PortalNav'
-import { getUnitPrice, type Artwork, type Location, type Order, type PriceBreak, type Product } from '../lib/types'
+import { getJoinedCompanyName, getUnitPrice, type Artwork, type Location, type Order, type PriceBreak, type Product } from '../lib/types'
 
 type OrderWithRelations = Order & {
   products: { name: string } | null
@@ -52,7 +52,7 @@ export default function OrdersPage() {
       if (!userData) { setLoading(false); return }
 
       setClientId(userData.client_id)
-      setCompanyName((userData.clients as { company_name: string })?.company_name || '')
+      setCompanyName(getJoinedCompanyName(userData.clients))
 
       const cid = userData.client_id
       const [productsRes, locationsRes, artworkRes, pricesRes, ordersRes] = await Promise.all([

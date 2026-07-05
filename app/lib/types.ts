@@ -111,3 +111,12 @@ export function formatAddress(loc: Location): string {
   const line2 = loc.address_line2 ? `, ${loc.address_line2}` : ''
   return `${loc.address_line1}${line2}, ${loc.city}, ${loc.state} ${loc.zip}`
 }
+
+/** Supabase may return a joined row as an object or a one-item array. */
+export function getJoinedCompanyName(
+  clients: Pick<Client, 'company_name'> | Pick<Client, 'company_name'>[] | null | undefined
+): string {
+  if (!clients) return ''
+  if (Array.isArray(clients)) return clients[0]?.company_name ?? ''
+  return clients.company_name
+}

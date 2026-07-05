@@ -6,12 +6,15 @@ export default function LoginPage() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
+  const [resetting, setResetting] = useState(false)
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     setError('')
+    setMessage('')
 
     const { error } = await supabase.auth.signInWithPassword({
       email,
@@ -25,6 +28,28 @@ export default function LoginPage() {
     }
 
     window.location.href = '/dashboard'
+  }
+
+  const handleForgotPassword = async () => {
+    if (!email) {
+      setError('Enter your email address first')
+      return
+    }
+
+    setResetting(true)
+    setError('')
+    setMessage('')
+
+    const { error } = await supabase.auth.resetPasswordForEmail(email, {
+      redirectTo: `${window.location.origin}/reset-password`,
+    })
+
+    if (error) {
+      setError(error.message)
+    } else {
+      setMessage('Check your email for a password reset link.')
+    }
+    setResetting(false)
   }
 
   return (
@@ -62,12 +87,25 @@ export default function LoginPage() {
             <p className="text-red-500 text-sm">{error}</p>
           )}
 
+          {message && (
+            <p className="text-green-600 text-sm">{message}</p>
+          )}
+
           <button
             type="submit"
             disabled={loading}
             className="w-full bg-gray-900 text-white rounded-lg px-4 py-2.5 font-medium hover:bg-gray-700 transition-colors disabled:opacity-50"
           >
             {loading ? 'Signing in...' : 'Sign in'}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleForgotPassword}
+            disabled={resetting}
+            className="w-full text-sm text-gray-500 hover:text-gray-900 transition-colors disabled:opacity-50"
+          >
+            {resetting ? 'Sending reset link...' : 'Forgot password?'}
           </button>
         </form>
       </div>

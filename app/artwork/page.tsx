@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import PortalNav from '../components/PortalNav'
+import { getJoinedCompanyName } from '../lib/types'
 
 export default function ArtworkPage() {
   const [artwork, setArtwork] = useState<any[]>([])
@@ -25,7 +26,7 @@ export default function ArtworkPage() {
         .single()
 
       if (userData) {
-        setCompanyName((userData.clients as { company_name: string })?.company_name || '')
+        setCompanyName(getJoinedCompanyName(userData.clients))
       }
 
       if (userData) {

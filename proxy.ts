@@ -5,6 +5,13 @@ import type { NextRequest } from 'next/server'
 const PUBLIC_PATHS = ['/', '/reset-password']
 
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl
+  const isPublic = PUBLIC_PATHS.includes(pathname)
+
+  if (isPublic) {
+    return NextResponse.next({ request })
+  }
+
   let response = NextResponse.next({ request })
 
   const supabase = createServerClient(
@@ -27,10 +34,8 @@ export async function proxy(request: NextRequest) {
   )
 
   const { data: { user } } = await supabase.auth.getUser()
-  const { pathname } = request.nextUrl
-  const isPublic = PUBLIC_PATHS.includes(pathname)
 
-  if (!user && !isPublic) {
+  if (!user) {
     return NextResponse.redirect(new URL('/', request.url))
   }
 

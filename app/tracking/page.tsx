@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabase'
 import PortalNav from '../components/PortalNav'
-import { type Order, type Shipment } from '../lib/types'
+import { getJoinedCompanyName, type Order, type Shipment } from '../lib/types'
 
 type OrderWithRelations = Order & {
   products: { name: string; category: string } | null
@@ -30,7 +30,7 @@ export default function TrackingPage() {
 
       if (!userData) { setLoading(false); return }
 
-      setCompanyName((userData.clients as { company_name: string })?.company_name || '')
+      setCompanyName(getJoinedCompanyName(userData.clients))
 
       const { data } = await supabase
         .from('orders')
